@@ -1,6 +1,40 @@
-# HostelAssess
+# HostelAssess — student feedback and hostel management
 
-HostelAssess is a vanilla HTML/CSS/JavaScript application backed by Node.js, Express, MongoDB, and Mongoose. Students can assess their assigned hostel once per academic session and submit complaints. Administrators can review institution-wide feedback and complaint activity.
+A full-stack application by Allen Nwuba for collecting student hostel assessments, handling complaints and supporting institutional follow-up.
+
+[Explore the public demo](https://hostel-assess.vercel.app/) · [Developer portfolio](https://strange-codes.pages.dev/)
+
+[![HostelAssess student feedback interface](https://strange-codes.pages.dev/optimized/hostelassess-preview-1349.webp)](https://hostel-assess.vercel.app/)
+
+## Product overview
+
+| User | Workflow |
+| --- | --- |
+| Student | Submit a hostel assessment, lodge complaints and review submission history. |
+| Administrator | Review institution-wide feedback, manage complaint status and oversee hostel and student records within authorized access. |
+
+## Technical architecture
+
+HTML, CSS and JavaScript frontend; Node.js, Express 5 and MongoDB/Mongoose backend, with JWT authentication, Zod, Helmet and rate limiting.
+
+```mermaid
+flowchart LR
+  A[Student or administrator] --> B[Web interface]
+  B --> C[Express API]
+  C --> D[Authentication and authorization]
+  D --> E[(MongoDB)]
+```
+
+### Engineering decisions
+
+- The server determines the authenticated student, assigned hostel and current academic session.
+- A compound unique database index enforces one assessment per student, hostel and academic session.
+- Administrative workflows require protected access; the first administrator is provisioned with a controlled seed command.
+- The backend provides structured errors and regression tests for business rules.
+
+These design choices support consistent submissions and clear access boundaries. No claims about institutional adoption or production security certification are made.
+
+## Developer documentation
 
 ## Requirements (Must Have)
 
